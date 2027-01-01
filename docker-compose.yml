@@ -5,7 +5,7 @@ services:
     build:
       context: ./docker/php
     working_dir: /workspace
-    command: sh -c "cd src && php artisan serve --host=0.0.0.0 --port=8000"
+    command: sh -c "cd src && php artisan serve --host=0.0.0.0 --port=8000 --no-reload"
     ports:
       - "127.0.0.1:${APP_PORT:-8000}:8000"
     volumes:

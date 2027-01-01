@@ -24,12 +24,14 @@ Verification used `db:show` against MySQL, HTTP checks for Laravel and Vite, a V
 
 ## Milestone 2: Authentication and access control
 
-- [ ] Create or adapt the `users` migration for roles and authentication; review Laravel's existing migrations for required infrastructure tables.
-- [ ] Implement the approved user schema and bootstrap an initial Admin securely.
-- [ ] Build login and logout using Blade.
-- [ ] Protect CMS routes and enforce Admin and Editor authorization.
-- [ ] Create user management for Admins, including role assignment.
-- [ ] Test sign-in, sign-out, and role restrictions.
+- [x] Create or adapt the `users` migration for roles and authentication; review Laravel's existing migrations for required infrastructure tables.
+- [x] Implement the approved user schema and bootstrap an initial Admin securely.
+- [x] Build login and logout using Blade.
+- [x] Protect CMS routes and enforce Admin and Editor authorization.
+- [x] Create user management for Admins, including role assignment.
+- [x] Test sign-in, sign-out, and role restrictions.
+
+Verification included the MySQL migration status, 13 passing automated tests, and a local Admin sign-in and sign-out. Module-specific access is scheduled for Milestone 4.
 
 ## Milestone 3: CMS layout and reusable components
 

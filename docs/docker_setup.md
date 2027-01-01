@@ -57,7 +57,16 @@ Run the following commands from the repository root. The commands work in PowerS
 
 Open [http://localhost:8000](http://localhost:8000), or the port configured in `APP_PORT`.
 
-CMS migrations are planned in the [milestones](milestones.md). Run `php artisan migrate` in the app container when the relevant migrations have been implemented and reviewed.
+Run the reviewed migrations and create the initial Admin on a fresh database.
+
+```sh
+docker compose exec app sh -c "cd src && php artisan migrate --no-interaction"
+docker compose exec app sh -c "cd src && php artisan beachcms:admin admin@example.com --name=Admin"
+```
+
+The Admin command prompts for a password of at least 12 characters without displaying it. It only creates the first Admin. Use CMS user management for additional accounts.
+
+For the current local development database, initial credentials were generated in `src/storage/app/private/initial-admin-credentials.txt`. This file is ignored by Git. Sign in at [http://localhost:8000/cms/login](http://localhost:8000/cms/login), change the password in Users, and delete the local credentials file after changing it. Do not commit or share the file.
 
 ## Daily development
 
@@ -99,7 +108,8 @@ MySQL initialization variables apply when the data volume is first created. Chan
 
 - If Docker cannot connect to the daemon, start Docker Desktop and confirm Linux containers are running.
 - If a host port is in use, change `APP_PORT` or `VITE_PORT` in the root `.env` and recreate the affected services.
-- If the app reports missing `artisan` or `vendor/autoload.php`, complete the scaffolding and Composer steps.
+- If the app reports missing `artisan` or `vendor/autoload.php`, check the checkout and install Composer dependencies.
+- If Docker database variables change, recreate the app container. The development server uses `--no-reload` to preserve the container environment, so restart the app after changing `src/.env`.
 - If MySQL is still starting, inspect `docker compose logs db` and wait for the health check.
 - If Vite reports a missing manifest, run the frontend install and build steps or start the Vite profile.
 
