@@ -13,12 +13,14 @@
 - [x] Configure Docker Compose services for PHP, MySQL, and Node.js.
 - [x] Add the PHP Dockerfile and Compose environment example.
 - [x] Build the PHP image with `docker compose build app` (reported successful by the project owner).
-- [ ] Scaffold the Laravel application in `src/` when implementation begins.
-- [ ] Configure the Laravel environment, application key, and MySQL connection.
-- [ ] Verify the app and database start successfully in Docker.
-- [ ] Configure Blade, Tailwind CSS, and Vite; add the Sea palette tokens.
-- [ ] Verify asset builds and Vite hot reload in Docker.
-- [ ] Establish the automated test setup with an isolated test database.
+- [x] Scaffold the Laravel application in `src/`.
+- [x] Configure the Laravel environment, application key, and MySQL connection.
+- [x] Verify the app and database start successfully in Docker.
+- [x] Configure Blade, Tailwind CSS, and Vite; add the Sea palette tokens.
+- [x] Verify asset builds and Vite hot reload in Docker.
+- [x] Establish the automated test setup with an isolated test database.
+
+Verification used `db:show` against MySQL, HTTP checks for Laravel and Vite, a Vite WebSocket update, and the PHPUnit suite with SQLite in memory. Feature migrations remain scheduled for later milestones.
 
 ## Milestone 2: Authentication and access control
 

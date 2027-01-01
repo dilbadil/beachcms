@@ -42,6 +42,9 @@ services:
     image: node:22-alpine
     profiles: ["frontend"]
     working_dir: /workspace/src
+    environment:
+      VITE_PORT: ${VITE_PORT:-5173}
+      VITE_USE_POLLING: "true"
     command: npm run dev -- --host 0.0.0.0 --port ${VITE_PORT:-5173} --strictPort
     ports:
       - "127.0.0.1:${VITE_PORT:-5173}:${VITE_PORT:-5173}"

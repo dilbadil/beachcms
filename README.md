@@ -14,4 +14,4 @@ A Laravel-based CMS with dynamic content modules, custom fields, media managemen
 
 ## Project status
 
-The repository currently contains product documentation and a Docker development environment. The Laravel application has not been scaffolded yet. Follow the setup guide to create it when application development begins.
+Milestone 1 is complete. The Laravel application lives in `src/` with Docker, Blade, Tailwind CSS, Vite, and MySQL configured. Follow the [Docker setup guide](docs/docker_setup.md) to start the development environment. CMS features are tracked in the [milestones](docs/milestones.md).

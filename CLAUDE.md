@@ -44,7 +44,7 @@ Treat proposals and open decisions as unconfirmed until the user decides. If doc
 - Mark a task `[x]` only after verifying its result. Leave incomplete or unverified tasks unchecked and record relevant decisions in the related documentation.
 
 - Run commands from the repository root using Docker Compose. The `app` service provides PHP and Composer, `db` provides MySQL, and the `frontend` profile provides Node.js for Vite.
-- See `docs/docker_setup.md` for scaffolding and setup. The repository may contain only documentation and infrastructure until application scaffolding is explicitly requested.
+- See `docs/docker_setup.md` for setup. The Laravel application lives in `src/`.
 - Once the application exists, use commands such as `docker compose exec app sh -c "cd src && php artisan test"` and `docker compose --profile frontend up -d` for local development.
 - Check the test database configuration before running tests. Never run destructive database commands against the development database.
 - Do not create or run migrations when the user requests design or documentation only. Obtain explicit authorization before destructive operations such as dropping data or removing volumes.

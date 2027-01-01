@@ -10,7 +10,7 @@ The local environment uses Docker Compose with the following services.
 | `db` | MySQL 8.4 with a persistent named volume |
 | `frontend` | Node.js 22 service for Vite and Tailwind CSS asset builds or hot reload |
 
-The Laravel application lives in `src/`. The repository starts without this directory. Docker provides PHP, Composer, and Node.js, so they do not need to be installed on the host. The frontend uses Blade and Tailwind CSS, with Vite handling asset builds and development hot reload. See the [design system](design_system.md) for the Sea palette.
+The Laravel application lives in `src/`. Docker provides PHP, Composer, and Node.js, so they do not need to be installed on the host. The frontend uses Blade and Tailwind CSS, with Vite handling asset builds and development hot reload. See the [design system](design_system.md) for the Sea palette.
 
 ## Prerequisites
 
@@ -22,7 +22,7 @@ The Laravel application lives in `src/`. The repository starts without this dire
 
 Run the following commands from the repository root. The commands work in PowerShell and common Unix shells unless noted.
 
-1. Copy the Compose settings. On PowerShell use `Copy-Item .env.example .env`. On macOS or Linux use `cp .env.example .env`. Change the local passwords in `.env` if needed before starting MySQL.
+1. Copy the Compose settings if `.env` does not exist. On PowerShell use `Copy-Item .env.example .env`. On macOS or Linux use `cp .env.example .env`. Change the local passwords in `.env` if needed before starting MySQL.
 
 2. Build the PHP image.
 
@@ -30,45 +30,38 @@ Run the following commands from the repository root. The commands work in PowerS
    docker compose build app
    ```
 
-3. When ready to start application development, scaffold Laravel 13 into `src/`. Run this only when `src/` does not already exist. The `--no-scripts` option prevents the initial installer from running migrations before the database is ready.
+3. Install PHP dependencies.
 
    ```sh
-   docker compose run --rm --no-deps app composer create-project --no-scripts laravel/laravel src "^13.0"
+   docker compose run --rm --no-deps app composer --working-dir=src install
    ```
 
-4. Create Laravel's environment file and run Composer scripts.
+4. If `src/.env` does not exist, copy `src/.env.example` to `src/.env` and generate the application key once. On PowerShell use `Copy-Item src/.env.example src/.env`. On macOS or Linux use `cp src/.env.example src/.env`.
 
    ```sh
-   docker compose run --rm --no-deps app cp src/.env.example src/.env
-   docker compose run --rm --no-deps app composer --working-dir=src install
    docker compose run --rm --no-deps app sh -c "cd src && php artisan key:generate"
    ```
 
-5. Start MySQL and run migrations.
+5. Install frontend dependencies and build assets.
 
    ```sh
-   docker compose up -d db
-   docker compose run --rm app sh -c "cd src && php artisan migrate"
-   ```
-
-6. Install frontend dependencies and build assets. When configuring the application, ensure Tailwind CSS is integrated with Vite and the Blade layouts load the compiled assets. The palette is specified in the design system.
-
-   ```sh
-   docker compose run --rm frontend npm install
+   docker compose run --rm frontend npm ci
    docker compose run --rm frontend npm run build
    ```
 
-7. Start the application.
+6. Start the application and database with Vite hot reload.
 
    ```sh
-   docker compose up -d
+   docker compose --profile frontend up -d
    ```
 
 Open [http://localhost:8000](http://localhost:8000), or the port configured in `APP_PORT`.
 
+CMS migrations are planned in the [milestones](milestones.md). Run `php artisan migrate` in the app container when the relevant migrations have been implemented and reviewed.
+
 ## Daily development
 
-Start the application and database with `docker compose up -d`. For Vite hot reload, also run `docker compose --profile frontend up -d`. Stop the services with `docker compose down`. The database volume remains in place.
+Start the application, database, and Vite with `docker compose --profile frontend up -d`. To use built assets without Vite, run `docker compose up -d` after stopping the frontend service. Stop all services with `docker compose down`. The database volume remains in place.
 
 Use these commands as needed.
 
@@ -97,6 +90,8 @@ The root `.env` controls Compose interpolation. Laravel reads `src/.env` for app
 | `DB_ROOT_PASSWORD` | `root_local_only` | MySQL root password |
 
 The app connects to MySQL at `db:3306` inside the Compose network. MySQL is not exposed to the host. The HTTP and Vite ports bind to the host loopback interface.
+
+Vite advertises `localhost` to the browser and uses file polling in Docker to support bind-mounted files on Windows. Tests use SQLite in memory through the PHPUnit configuration, independently of the Compose MySQL database.
 
 MySQL initialization variables apply when the data volume is first created. Changing passwords in `.env` later does not change existing MySQL accounts. Update the accounts in MySQL or back up and intentionally recreate the local database.
 
