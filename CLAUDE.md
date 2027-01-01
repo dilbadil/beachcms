@@ -14,6 +14,7 @@ Read the relevant files in `docs/` before changing behavior.
 - [Database design](docs/database_design.md) proposes the schema, relationships, and integrity rules.
 - [Design system](docs/design_system.md) defines the frontend direction and Sea palette.
 - [Docker setup](docs/docker_setup.md) explains the local environment.
+- [Project milestones](docs/milestones.md) tracks planned work and verified completion.
 
 Treat proposals and open decisions as unconfirmed until the user decides. If documents conflict or a choice materially affects behavior, ask the user for clarification and keep unrelated work moving. Update relevant documentation when a decision changes.
 
@@ -38,6 +39,9 @@ Treat proposals and open decisions as unconfirmed until the user decides. If doc
 - Use the proposed schema as a starting point. Resolve open decisions before implementing behavior that depends on them.
 
 ## Development workflow
+
+- Read `docs/milestones.md` before starting implementation. Update its checkboxes whenever a task or milestone is completed.
+- Mark a task `[x]` only after verifying its result. Leave incomplete or unverified tasks unchecked and record relevant decisions in the related documentation.
 
 - Run commands from the repository root using Docker Compose. The `app` service provides PHP and Composer, `db` provides MySQL, and the `frontend` profile provides Node.js for Vite.
 - See `docs/docker_setup.md` for scaffolding and setup. The repository may contain only documentation and infrastructure until application scaffolding is explicitly requested.

@@ -1,0 +1,117 @@
+# Project Milestones
+
+## Tracking rules
+
+- Update this checklist whenever a task or milestone is completed. Mark completed tasks with `[x]` after verifying the result.
+- Leave partial or unverified tasks as `[ ]`. A milestone is complete when all its tasks are checked.
+- Record relevant verification results and decisions in the related documentation. Add new tasks here when the agreed scope changes.
+- Implementation tasks below are planned work. Only the completed documentation and Docker setup tasks are checked initially.
+
+## Milestone 1: Project setup and foundation
+
+- [x] Document the product scope, user flows, design system, and proposed database schema.
+- [x] Configure Docker Compose services for PHP, MySQL, and Node.js.
+- [x] Add the PHP Dockerfile and Compose environment example.
+- [x] Build the PHP image with `docker compose build app` (reported successful by the project owner).
+- [ ] Scaffold the Laravel application in `src/` when implementation begins.
+- [ ] Configure the Laravel environment, application key, and MySQL connection.
+- [ ] Verify the app and database start successfully in Docker.
+- [ ] Configure Blade, Tailwind CSS, and Vite; add the Sea palette tokens.
+- [ ] Verify asset builds and Vite hot reload in Docker.
+- [ ] Establish the automated test setup with an isolated test database.
+
+## Milestone 2: Authentication and access control
+
+- [ ] Create or adapt the `users` migration for roles and authentication; review Laravel's existing migrations for required infrastructure tables.
+- [ ] Implement the approved user schema and bootstrap an initial Admin securely.
+- [ ] Build login and logout using Blade.
+- [ ] Protect CMS routes and enforce Admin and Editor authorization.
+- [ ] Create user management for Admins, including role assignment.
+- [ ] Test sign-in, sign-out, and role restrictions.
+
+## Milestone 3: CMS layout and reusable components
+
+- [ ] Build the responsive CMS layout with navbar, sidebar, and role-aware navigation.
+- [ ] Add reusable Blade components for forms, buttons, tables, alerts, and validation errors.
+- [ ] Apply Sea palette tokens and verify keyboard focus and readable contrast.
+- [ ] Add dashboard and empty states for Admin and Editor.
+- [ ] Verify layout behavior on desktop and mobile.
+
+## Milestone 4: Dynamic modules and custom fields
+
+- [ ] Create migrations for `modules` and `field_definitions`, including foreign keys and unique field keys.
+- [ ] Create the `module_user` assignment migration with a composite primary key.
+- [ ] Create the initial `public_routes` migration for module paths. Extend it for pages in Milestone 7.
+- [ ] Review the proposed schema and implement module and field-definition storage.
+- [ ] Add Editor module assignments and enforce them on the server, including direct URL access.
+- [ ] Add the public path registry for module prefixes and future static pages.
+- [ ] Build Admin screens to create and edit modules and their public URL prefixes.
+- [ ] Build the field builder for text, textarea, image, and select fields.
+- [ ] Validate field keys, options, ordering, and supported rules.
+- [ ] Define and implement safe handling of changes to fields with existing values.
+- [ ] Test module assignments, field validation, and URL conflicts.
+
+## Milestone 5: Media library
+
+- [ ] Create the `media` migration with metadata columns and a unique storage location index.
+- [ ] Configure Laravel storage and media metadata records.
+- [ ] Build upload, preview, metadata editing, and media picker flows.
+- [ ] Validate file types and sizes and use safe generated storage paths.
+- [ ] Track media references and prevent deletion while an asset is in use.
+- [ ] Test upload failures, authorization, and referenced media deletion.
+
+## Milestone 6: Entries and rich text
+
+- [ ] Create migrations for `entries`, `field_values`, and `entry_media`, including SEO references, composite foreign keys, and listing indexes.
+- [ ] Implement entry and custom field value storage with module integrity checks.
+- [ ] Build entry lists and create/edit forms from module field definitions.
+- [ ] Integrate Editor.js and validate and safely render its block content.
+- [ ] Integrate the media picker with image fields and rich text.
+- [ ] Implement draft and publishing behavior for Admins and assigned Editors after confirming detailed state rules.
+- [ ] Add per-entry SEO fields and validation.
+- [ ] Test entry validation, publication visibility, and module access.
+
+## Milestone 7: Pages and taxonomies
+
+- [ ] Create migrations for `pages` and `page_media`. Extend `public_routes` with the page foreign key and update its owner constraint.
+- [ ] Create migrations for `categories`, `tags`, `entry_category`, and `entry_tag` with unique keys and foreign keys.
+- [ ] Build static page management with Editor.js and media selection.
+- [ ] Support page publishing and page-specific SEO for authorized users.
+- [ ] Build category and tag management and entry associations.
+- [ ] Confirm taxonomy scope and handle deletion of terms in use.
+- [ ] Test page access, slug conflicts, and taxonomy associations.
+
+## Milestone 8: Public routing and themes
+
+- [ ] Resolve public requests through the path registry and verify route conflict checks for modules and pages.
+- [ ] Resolve published entries under their module URLs and return not-found responses for unavailable content.
+- [ ] Create the default Blade theme under `themes/` with Tailwind styling.
+- [ ] Build public module lists, entry views, and static page views.
+- [ ] Implement theme discovery, validation, and activation in the Admin interface.
+- [ ] Verify theme switching and public visibility with automated tests.
+
+## Milestone 9: Menus, settings, and SEO
+
+- [ ] Create migrations for `menus`, `menu_items`, and `site_settings`, including target and SEO references.
+- [ ] Build Header and Footer menu management with ordering and validated link targets.
+- [ ] Render menus in the active theme.
+- [ ] Build site settings and global SEO defaults.
+- [ ] Apply content-specific SEO and the agreed fallback rules in public views.
+- [ ] Test menu links, settings authorization, and SEO output.
+
+## Milestone 10: Integration and release readiness
+
+- [ ] Verify the full migration sequence and rollback behavior on an isolated test database.
+- [ ] Run end-to-end checks for the Admin, Editor, and Visitor flows.
+- [ ] Review authorization, upload security, rich text rendering, and route conflicts.
+- [ ] Verify database integrity, media reference handling, and common listing queries.
+- [ ] Run the automated test suite and asset production build.
+- [ ] Update setup, operations, and product documentation with verified behavior.
+- [ ] Review remaining open decisions and document any deferred work.
+
+## Decisions to resolve during planning
+
+- Confirm detailed publishing states, scheduling, and unpublishing behavior before implementing those transitions.
+- Confirm taxonomy hierarchy and module restrictions before implementing taxonomy behavior.
+- Decide how to handle populated field changes and removed select options before allowing those operations.
+- Confirm URL redirects, homepage behavior, SEO fallback, and account recovery before implementing the affected features.
