@@ -1,19 +1,24 @@
 # Project Brief: beachCMS
 
-## Nama Proyek (Draft)
+## Project Name (Draft)
+
 **beachCMS** (Laravel Dynamic Entity & Themeable CMS)
 
-## Latar Belakang & Tujuan
-Membangun sistem manajemen konten (CMS) berbasis **Laravel** yang ringan, modular, dan mudah dikustomisasi untuk berbagai kebutuhan website (profil perusahaan, portal berita, hingga website kampus/instansi). Berbeda dengan CMS konvensional yang kaku hanya pada `Posts` dan `Pages`, CMS ini memungkinkan Admin membuat **Modul/Entitas dinamis** (misalnya: *Article*, *Teacher/Dosen*, *Event*, *Program Studi*) lengkap dengan *Custom Fields* dan pengaturan URL *frontend* sendiri.
+## Background and Goals
 
-## Target Pengguna
-1. **Admin (Super Admin):** Mengelola struktur sistem, modul/entitas, custom fields, tema, menu, pengaturan situs, SEO, serta manajemen pengguna.
-2. **Editor:** Mengelola konten harian (membuat/mengedit konten pada modul yang tersedia, mengelola halaman statis, kategori, tag, dan media).
+Build a lightweight, modular, and easily customizable Laravel-based content management system (CMS) for corporate websites, news portals, universities, and other institutions. Instead of limiting content to fixed `Posts` and `Pages`, the CMS lets Admins create dynamic modules or entities, such as Articles, Teachers, Events, and Study Programs, with custom fields and their own frontend URL settings.
 
-## Ruang Lingkup Utama (Key Highlights)
-* **Dynamic Content Engine:** Mengganti konsep tabel `posts` menjadi entitas generik (`entries` / `contents`) yang terikat pada tabel `modules`.
-* **Custom Fields Builder:** Tambah field dinamis (text, textarea, image, select, dll.) per modul tanpa perlu migrasi database manual.
-* **WordPress-like Media Manager:** Pengelolaan aset terpusat dengan upload, preview, metadata, dan pemilihan gambar langsung ke editor/form.
-* **Multi-Theme System:** Folder `themes/` terpisah agar tampilan *frontend* bisa diganti atau ditambah tema baru dengan mudah.
-* **Flexible Routing & SEO:** Pengaturan *slug* URL frontend per modul (`/articles`, `/teachers`, `/tags`), pengaturan menu Header/Footer, dan konfigurasi SEO global maupun per konten.
-* **Free Rich Text Editor:** Menggunakan editor *open-source* gratis tanpa batasan lisensi komersial (rekomendasi: **Tiptap**, **Quill**, atau **Editor.js**).
+## Target Users
+
+1. **Admin (Super Admin):** Manages system structure, modules and entities, custom fields, themes, menus, site settings, SEO, and users.
+2. **Editor:** Manages and publishes entries in assigned modules and manages static pages, categories, tags, and media.
+
+## Scope and Key Features
+
+* **Dynamic Content Engine:** Replaces the fixed `posts` table concept with generic `entries` or `contents` associated with `modules`.
+* **Custom Fields Builder:** Adds dynamic fields such as text, textarea, image, and select per module without manual database migrations.
+* **WordPress-like Media Manager:** Provides centralized asset management with uploads, previews, metadata, and image selection directly in the editor or forms.
+* **Multi-Theme System:** Uses a separate `themes/` directory so frontend themes can be switched or added easily.
+* **Frontend Stack:** Uses Laravel Blade for server-rendered views and Tailwind CSS for styling. The default design uses the [Sea palette](design_system.md).
+* **Flexible Routing and SEO:** Supports frontend URL slugs per module (for example, `/articles`, `/teachers`, and `/tags`), header and footer menus, and global and per-content SEO settings.
+* **Free Rich Text Editor:** Uses Editor.js for content editing.
