@@ -3,27 +3,21 @@
 @section('title', 'Sign in')
 
 @section('content')
-    <div class="mx-auto mt-12 max-w-md rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-        <p class="mb-2 font-semibold text-sea-ocean">beachCMS</p>
-        <h1 class="mb-6 text-3xl font-bold">Sign in</h1>
+    <div class="mx-auto mt-[8vh] max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div class="mb-6 flex size-12 items-center justify-center rounded-xl bg-sea-navy text-sea-mist">
+            <x-cms.icon name="waves" class="size-7" />
+        </div>
+        <p class="text-sm font-semibold text-sea-ocean">beachCMS</p>
+        <h1 class="mt-1 text-3xl font-bold tracking-tight">Sign in</h1>
+        <p class="mt-2 mb-6 text-sm text-slate-600">Access your content workspace.</p>
         <form method="POST" action="{{ route('login') }}" class="space-y-5">
             @csrf
-            <div>
-                <label for="email" class="mb-1 block font-medium">Email</label>
-                <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" required autofocus
-                    class="w-full rounded border border-slate-400 px-3 py-2 focus:outline-2 focus:outline-sea-ocean">
-                @error('email') <p role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p> @enderror
-            </div>
-            <div>
-                <label for="password" class="mb-1 block font-medium">Password</label>
-                <input id="password" name="password" type="password" autocomplete="current-password" required
-                    class="w-full rounded border border-slate-400 px-3 py-2 focus:outline-2 focus:outline-sea-ocean">
-                @error('password') <p role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p> @enderror
-            </div>
-            <label class="flex items-center gap-2">
+            <x-cms.input name="email" label="Email" type="email" autocomplete="username" required autofocus />
+            <x-cms.input name="password" label="Password" type="password" autocomplete="current-password" required />
+            <label class="flex items-center gap-2 text-sm text-slate-700">
                 <input type="checkbox" name="remember" value="1" class="accent-sea-ocean"> Remember me
             </label>
-            <button type="submit" class="w-full cursor-pointer rounded bg-sea-ocean px-4 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2">Sign in</button>
+            <x-cms.button type="submit" class="w-full">Sign in</x-cms.button>
         </form>
     </div>
 @endsection

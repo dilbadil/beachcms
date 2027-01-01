@@ -5,7 +5,6 @@
 - Update this checklist whenever a task or milestone is completed. Mark completed tasks with `[x]` after verifying the result.
 - Leave partial or unverified tasks as `[ ]`. A milestone is complete when all its tasks are checked.
 - Record relevant verification results and decisions in the related documentation. Add new tasks here when the agreed scope changes.
-- Implementation tasks below are planned work. Only the completed documentation and Docker setup tasks are checked initially.
 
 ## Milestone 1: Project setup and foundation
 
@@ -35,11 +34,13 @@ Verification included the MySQL migration status, 13 passing automated tests, an
 
 ## Milestone 3: CMS layout and reusable components
 
-- [ ] Build the responsive CMS layout with navbar, sidebar, and role-aware navigation.
-- [ ] Add reusable Blade components for forms, buttons, tables, alerts, and validation errors.
-- [ ] Apply Sea palette tokens and verify keyboard focus and readable contrast.
-- [ ] Add dashboard and empty states for Admin and Editor.
-- [ ] Verify layout behavior on desktop and mobile.
+- [x] Build the responsive CMS layout with navbar, sidebar, and role-aware navigation.
+- [x] Add reusable Blade components for forms, buttons, tables, alerts, and validation errors.
+- [x] Apply Sea palette tokens and verify keyboard focus and readable contrast.
+- [x] Add dashboard and empty states for Admin and Editor.
+- [x] Verify layout behavior on desktop and mobile.
+
+Verification included Chrome desktop and 400px responsive layouts, visible keyboard focus, and contrast checks for the primary text and navigation color pairs. The production asset build and all 16 automated tests passed. Editor content remains an empty state until modules and entries are implemented.
 
 ## Milestone 4: Dynamic modules and custom fields
 

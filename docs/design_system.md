@@ -26,3 +26,11 @@ These usage assignments are design guidance. Check text and control contrast aga
 - Use consistent Tailwind color tokens for the palette across the CMS and default theme.
 - Provide visible keyboard focus, clear validation messages, and responsive layouts.
 - Keep content-specific rich text styling readable and consistent with the active theme.
+
+## CMS workspace
+
+- The desktop workspace uses a persistent sidebar and top bar. On smaller screens, navigation is available through the Menu disclosure in the top bar.
+- Navigation reflects the current route and hides Admin-only user management from Editors. Server-side authorization remains required for protected routes.
+- Shared Blade components live in `src/resources/views/components/cms/` and cover icons, navigation, buttons, inputs, selects, validation errors, alerts, and tables.
+- Use Deep Navy and Sea Mist for navigation, and Ocean Blue for primary actions and focus outlines. Sea Blue is an accent and needs a contrast check before use for text.
+- Form errors are associated with their fields using `aria-invalid` and `aria-describedby`. Keep keyboard focus visible and preserve the skip-to-content link.

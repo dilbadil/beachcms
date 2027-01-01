@@ -17,7 +17,8 @@ export default defineConfig({
         },
         watch: {
             usePolling: process.env.VITE_USE_POLLING === 'true',
-            ignored: ['**/storage/framework/views/**'],
+            interval: 500,
+            ignored: ['**/vendor/**', '**/node_modules/**', '**/storage/**', '**/bootstrap/cache/**'],
         },
     },
 });
