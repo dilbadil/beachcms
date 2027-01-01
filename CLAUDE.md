@@ -40,6 +40,8 @@ Treat proposals and open decisions as unconfirmed until the user decides. If doc
 
 ## Development workflow
 
+- Follow [Git workflow](docs/git_workflow.md). Use short-lived feature or documentation branches from `main`, stage only scoped changes, and prepare descriptive Conventional Commits. The project owner reviews before merging.
+
 - Read `docs/milestones.md` before starting implementation. Update its checkboxes whenever a task or milestone is completed.
 - Mark a task `[x]` only after verifying its result. Leave incomplete or unverified tasks unchecked and record relevant decisions in the related documentation.
 

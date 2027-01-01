@@ -11,6 +11,7 @@ A Laravel-based CMS with dynamic content modules, custom fields, media managemen
 - [Database design](docs/database_design.md)
 - [Project milestones](docs/milestones.md)
 - [Docker development setup](docs/docker_setup.md)
+- [Git workflow](docs/git_workflow.md)
 
 ## Project status
 
