@@ -8,7 +8,7 @@ This is a proposed logical schema for MySQL 8.4 and Laravel. It covers the featu
 
 - A module defines a content type, such as Teacher or Article. Entries belong to a module and share a common set of core fields.
 - Custom field definitions and values are stored in shared tables. Creating a module or field does not require a database schema change.
-- Static pages have their own table. Categories and tags are shared across entries in the initial design.
+- Static pages have their own table. Each category belongs to one module. Tags remain shared across entries.
 - Media files live in Laravel storage. The database stores file locations, metadata, and references.
 - Blade and Tailwind affect presentation. Theme files live in `themes/`, while the active theme identifier is stored in site settings.
 - The design uses one site and two fixed user roles. Editors manage and publish entries only in assigned modules. Admins can manage and publish across modules.
@@ -24,6 +24,7 @@ erDiagram
     MODULES ||--o{ MODULE_USER : has_editors
     MODULES ||--o{ ENTRIES : contains
     MODULES ||--o{ FIELD_DEFINITIONS : defines
+    MODULES ||--o{ CATEGORIES : owns
     ENTRIES ||--o{ FIELD_VALUES : has
     FIELD_DEFINITIONS ||--o{ FIELD_VALUES : supplies
     MEDIA ||--o{ FIELD_VALUES : referenced_by
@@ -65,7 +66,7 @@ The diagram shows the main relationships. Audit references, menu targets, and SE
 | `remember_token` | varchar(100) | Nullable, if remember-me is enabled |
 | `created_at`, `updated_at` | timestamp | Required |
 
-Use Laravel authorization checks for every protected action. Admins manage configuration and assign Editors to modules. Editors manage and publish entries only in assigned modules. They also manage and publish static pages and manage categories, tags, and media.
+Use Laravel authorization checks for every protected action. Admins manage configuration and assign Editors to modules. Editors manage and publish entries and manage categories only in assigned modules. They also manage and publish static pages and manage global tags and media.
 
 ### `module_user`
 
@@ -179,9 +180,23 @@ Reserve system paths such as the CMS login and asset routes. If taxonomy archive
 
 ## Categories and tags
 
-### `categories` and `tags`
+### `categories`
 
-Both tables use the following structure.
+Each category belongs to exactly one module. For example, Articles and Teachers can each have a category with the slug `news`.
+
+| Column | Type | Rules |
+| --- | --- | --- |
+| `id` | bigint unsigned | Primary key |
+| `module_id` | bigint unsigned | Required reference to `modules.id` |
+| `name` | varchar(255) | Required |
+| `slug` | varchar(191) | Required, unique within the module |
+| `created_at`, `updated_at` | timestamp | Required |
+
+Enforce uniqueness on `(module_id, slug)` and `(id, module_id)`. Restrict module deletion while categories exist until their contents and associations are resolved.
+
+### `tags`
+
+Tags remain global and can be associated with entries across modules.
 
 | Column | Type | Rules |
 | --- | --- | --- |
@@ -194,10 +209,10 @@ Both tables use the following structure.
 
 | Table | Columns | Rules |
 | --- | --- | --- |
-| `entry_category` | `entry_id`, `category_id` | Foreign keys, composite primary key |
+| `entry_category` | `entry_id`, `category_id`, `module_id` | Composite primary key on `(entry_id, category_id)` |
 | `entry_tag` | `entry_id`, `tag_id` | Foreign keys, composite primary key |
 
-Index the term IDs for reverse lookup. Deleting an entry or term may cascade to its associations only. Show the number of affected entries before deleting a term. Category hierarchy and module-specific taxonomy availability remain open decisions.
+For `entry_category`, use composite foreign keys `(entry_id, module_id)` to `entries(id, module_id)` and `(category_id, module_id)` to `categories(id, module_id)`. This prevents assigning a category from another module. Index the term IDs for reverse lookup. Deleting an entry or term may cascade to its associations only. Show the number of affected entries before deleting a term. Category hierarchy remains an open decision.
 
 ## Media
 
@@ -285,7 +300,7 @@ Enforce the singleton in application logic and with an ID check constraint. Vali
 ## Open decisions
 
 - Confirm scheduling, archival, and whether soft deletion is needed.
-- Confirm whether categories need hierarchy and whether taxonomies should be restricted per module or used on pages.
+- Confirm whether categories need hierarchy and whether pages should support taxonomies. Categories are module-specific and tags are global in the current design.
 - Decide how to handle populated field changes, select option removal, and custom field search.
 - Confirm URL change redirects, taxonomy archive paths, and whether the homepage needs a dedicated route.
 - Confirm media retention, allowed file types and sizes, and whether images need reusable variants.

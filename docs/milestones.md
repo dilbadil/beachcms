@@ -79,11 +79,11 @@ Verification included Chrome desktop and 400px responsive layouts, visible keybo
 ## Milestone 7: Pages and taxonomies
 
 - [ ] Create migrations for `pages` and `page_media`. Extend `public_routes` with the page foreign key and update its owner constraint.
-- [ ] Create migrations for `categories`, `tags`, `entry_category`, and `entry_tag` with unique keys and foreign keys.
+- [ ] Create migrations for module-scoped `categories`, global `tags`, `entry_category`, and `entry_tag` with unique keys and foreign keys that prevent cross-module category assignments.
 - [ ] Build static page management with Editor.js and media selection.
 - [ ] Support page publishing and page-specific SEO for authorized users.
-- [ ] Build category and tag management and entry associations.
-- [ ] Confirm taxonomy scope and handle deletion of terms in use.
+- [ ] Build module-scoped category and global tag management and entry associations, enforcing Editor module access for categories.
+- [ ] Confirm category hierarchy and page taxonomy requirements, and handle deletion of terms in use.
 - [ ] Test page access, slug conflicts, and taxonomy associations.
 
 ## Milestone 8: Public routing and themes
@@ -117,6 +117,6 @@ Verification included Chrome desktop and 400px responsive layouts, visible keybo
 ## Decisions to resolve during planning
 
 - Confirm detailed publishing states, scheduling, and unpublishing behavior before implementing those transitions.
-- Confirm taxonomy hierarchy and module restrictions before implementing taxonomy behavior.
+- Confirm category hierarchy and taxonomy support for pages before implementing those behaviors.
 - Decide how to handle populated field changes and removed select options before allowing those operations.
 - Confirm URL redirects, homepage behavior, SEO fallback, and account recovery before implementing the affected features.

@@ -11,7 +11,7 @@ Build a lightweight, modular, and easily customizable Laravel-based content mana
 ## Target Users
 
 1. **Admin (Super Admin):** Manages system structure, modules and entities, custom fields, themes, menus, site settings, SEO, and users.
-2. **Editor:** Manages and publishes entries in assigned modules and manages static pages, categories, tags, and media.
+2. **Editor:** Manages and publishes entries and manages categories in assigned modules. Also manages static pages, global tags, and media.
 
 ## Scope and Key Features
 

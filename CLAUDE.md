@@ -32,7 +32,7 @@ Treat proposals and open decisions as unconfirmed until the user decides. If doc
 ## Implementation guidance
 
 - Follow Laravel conventions for routing, models, validation, authorization, and tests. Keep controllers focused and put shared business rules in reusable application code.
-- Enforce permissions on the server for every protected action, including direct URL access. Admins manage system configuration and can publish content. Editors may manage and publish entries only in assigned modules. Editors also manage and publish static pages and manage categories, tags, and media.
+- Enforce permissions on the server for every protected action, including direct URL access. Admins manage system configuration and can publish content. Editors may manage and publish entries and manage categories only in assigned modules. Editors also manage and publish static pages and manage global tags and media.
 - Validate custom values against their definitions. Prevent cross-module field assignments and duplicate slugs or paths.
 - Use foreign keys, unique indexes, and transactions to protect related records. Review the impact of changing populated fields or deleting referenced media.
 - Sanitize rich text before rendering HTML. Validate uploads and custom menu URLs. Never expose secrets in source control.

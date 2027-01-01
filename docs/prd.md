@@ -27,4 +27,5 @@ Build a lightweight, modular, and easily customizable Laravel-based content mana
 
 - Admins can manage and publish content across modules.
 - Editors can manage and publish entries only in modules assigned to them by an Admin.
-- Editors can also manage and publish static pages and manage categories, tags, and media.
+- Editors can also manage and publish static pages and manage categories in assigned modules, global tags, and media.
+- Categories belong to one module and can be assigned only to entries in that module. Tags are shared across modules.

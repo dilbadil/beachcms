@@ -45,7 +45,7 @@ Duplicate identifiers or incomplete field definitions prevent saving. Removing a
 
 1. Admin selects any module, or Editor selects an assigned module, and opens its entry list.
 2. The user selects Create Entry or opens an existing entry.
-3. The form displays the module's fields. The user enters values and uses Editor.js where rich text is available.
+3. The form displays the module's fields and categories. The user enters values and uses Editor.js where rich text is available.
 4. The user selects existing media or uploads an asset when an image is needed.
 5. The user enters content SEO details if needed and saves.
 6. Admin or the assigned Editor may publish the entry. The CMS validates the form and returns to the entry view or list after a successful save.
@@ -63,11 +63,12 @@ If validation fails, preserve the entered values and highlight errors. Deny acce
 ## 6. Manage categories and tags
 
 1. Admin or Editor opens Categories or Tags.
-2. The user creates or edits a term and saves it.
-3. In an entry form, the user selects applicable terms where supported.
-4. The CMS saves the associations with the entry.
+2. For Categories, the user selects a module. Editors can access only their assigned modules. Tags are global.
+3. The user creates or edits a term and saves it. Category slugs must be unique within the selected module.
+4. In an entry form, the user selects categories from the entry's module and applicable global tags.
+5. The CMS validates and saves the associations, rejecting categories from other modules.
 
-If a term is already in use, explain the effect of deletion before confirmation. Which modules support each taxonomy remains to be defined.
+If a term is already in use, explain the effect of deletion before confirmation. Category hierarchy and taxonomy support for pages remain open decisions.
 
 ## 7. Manage and insert media
 
