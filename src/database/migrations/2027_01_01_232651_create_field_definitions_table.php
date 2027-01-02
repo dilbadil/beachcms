@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('field_definitions', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('module_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('module_id')->constrained()->restrictOnDelete();
             $table->string('key', 100);
             $table->string('label');
             $table->string('type', 30);

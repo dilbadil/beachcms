@@ -178,6 +178,16 @@ Exactly one owner must be set. Use a database check constraint and application v
 
 Reserve system paths such as the CMS login and asset routes. If taxonomy archives are enabled, reserve their prefixes too. Validate these paths against the application's route configuration before saving. Deleting an owner can cascade to its route. Redirects after path changes remain an open decision.
 
+## Confirmed module rules
+
+The project owner approved these rules on 2027-01-02.
+
+- A module cannot be deleted while it has field definitions, entries, or categories. Deleting an empty module removes its Editor assignments and public route.
+- A module path is a single segment, such as `/teachers`. Reserve at least `cms` and application asset paths.
+- The first field validation rules are `required` for every type, maximum length for text and textarea, and an option list for select.
+
+Until Milestone 7 adds pages, `public_routes.module_id` is required and there is no `page_id` column or owner check constraint.
+
 ## Categories and tags
 
 ### `categories`

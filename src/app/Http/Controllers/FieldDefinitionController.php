@@ -47,10 +47,8 @@ class FieldDefinitionController extends Controller
 
         DB::transaction(function () use ($field, $attributes): void {
             $lockedField = FieldDefinition::query()->lockForUpdate()->findOrFail($field->id);
-            $structuralChanges = collect(['type', 'is_required', 'options', 'validation_rules'])
-                ->contains(fn (string $key): bool => $lockedField->getAttribute($key) !== $attributes[$key]);
 
-            if ($structuralChanges && $this->hasValues($lockedField)) {
+            if ($lockedField->hasStructuralChanges($attributes) && $this->hasValues($lockedField)) {
                 throw ValidationException::withMessages(['type' => 'This field has stored values. Resolve them before changing its configuration.']);
             }
 

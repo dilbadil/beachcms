@@ -17,6 +17,34 @@ class FieldDefinition extends Model
         return ['is_required' => 'boolean', 'options' => 'array', 'validation_rules' => 'array', 'sort_order' => 'integer'];
     }
 
+    /**
+     * Whether the given attributes change how stored values are interpreted.
+     *
+     * @param  array<string, mixed>  $attributes
+     */
+    public function hasStructuralChanges(array $attributes): bool
+    {
+        foreach (['type', 'is_required', 'options', 'validation_rules'] as $key) {
+            if ($this->sortKeys($this->getAttribute($key)) !== $this->sortKeys($attributes[$key])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** MySQL does not preserve the key order of JSON objects. */
+    private function sortKeys(mixed $value): mixed
+    {
+        if (! is_array($value)) {
+            return $value;
+        }
+
+        ksort($value);
+
+        return array_map($this->sortKeys(...), $value);
+    }
+
     public function module(): BelongsTo
     {
         return $this->belongsTo(Module::class);
