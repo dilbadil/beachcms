@@ -14,5 +14,7 @@ class ModuleSeeder extends Seeder
             $module = Module::firstOrCreate(['name' => 'Articles']);
             $module->publicRoute()->firstOrCreate([], ['path' => '/articles']);
         });
+
+        $this->call(FieldDefinitionSeeder::class);
     }
 }
