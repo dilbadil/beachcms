@@ -70,6 +70,9 @@
                     @if (session('status'))
                         <div class="mb-6"><x-cms.alert>{{ session('status') }}</x-cms.alert></div>
                     @endif
+                    @if ($errors->has('field'))
+                        <div class="mb-6"><x-cms.alert>{{ $errors->first('field') }}</x-cms.alert></div>
+                    @endif
                     @yield('content')
                 </main>
             </div>

@@ -48,6 +48,9 @@ class UserController extends Controller
             }
 
             $lockedUser->update($attributes);
+            if ($lockedUser->role !== UserRole::Editor) {
+                DB::table('module_user')->where('user_id', $lockedUser->id)->delete();
+            }
         }, 3);
 
         return redirect()->route('cms.users.index')->with('status', 'User updated.');

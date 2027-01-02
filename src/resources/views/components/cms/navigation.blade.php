@@ -9,6 +9,14 @@
             ])>
             <x-cms.icon name="dashboard" /> Dashboard
         </a>
+        <a href="{{ route('cms.modules.index') }}" @if (request()->routeIs('cms.modules.*')) aria-current="page" @endif
+            @class([
+                'mt-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sea-mist',
+                'bg-sea-mist text-sea-navy' => request()->routeIs('cms.modules.*'),
+                'text-sea-mist hover:bg-white/10' => ! request()->routeIs('cms.modules.*'),
+            ])>
+            <x-cms.icon name="document" /> Modules
+        </a>
     </div>
     @can('manage-users')
         <div>
