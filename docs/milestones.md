@@ -44,17 +44,21 @@ Verification included Chrome desktop and 400px responsive layouts, visible keybo
 
 ## Milestone 4: Dynamic modules and custom fields
 
-- [ ] Create migrations for `modules` and `field_definitions`, including foreign keys and unique field keys.
-- [ ] Create the `module_user` assignment migration with a composite primary key.
-- [ ] Create the initial `public_routes` migration for module paths. Extend it for pages in Milestone 7.
-- [ ] Review the proposed schema and implement module and field-definition storage.
-- [ ] Add Editor module assignments and enforce them on the server, including direct URL access.
-- [ ] Add the public path registry for module prefixes and future static pages.
-- [ ] Build Admin screens to create and edit modules and their public URL prefixes.
-- [ ] Build the field builder for text, textarea, image, and select fields.
-- [ ] Validate field keys, options, ordering, and supported rules.
+- [x] Create migrations for `modules` and `field_definitions`, including foreign keys and unique field keys.
+- [x] Create the `module_user` assignment migration with a composite primary key.
+- [x] Create the initial `public_routes` migration for module paths. Extend it for pages in Milestone 7.
+- [x] Review the proposed schema and implement module and field-definition storage.
+- [x] Add Editor module assignments and enforce them on the server, including direct URL access.
+- [x] Add the public path registry for module prefixes and future static pages.
+- [x] Build Admin screens to create and edit modules and their public URL prefixes.
+- [x] Build the field builder for text, textarea, image, and select fields.
+- [x] Validate field keys, options, ordering, and supported rules.
 - [ ] Define and implement safe handling of changes to fields with existing values.
-- [ ] Test module assignments, field validation, and URL conflicts.
+- [x] Test module assignments, field validation, and URL conflicts.
+
+Verified on 2027-01-02: 33 PHPUnit tests passed on PHP 8.4 with SQLite in memory; migrate, rollback, and migrate again passed on an isolated MySQL 8.0 database; and the module and field screens were checked in Chrome at 1280px and 400px. A run on the MySQL 8.4 Docker service is still recommended.
+
+The path registry holds module prefixes only and is extended for static pages in Milestone 7. While a field has stored values, changes to its type, required status, options, or validation rules and its deletion are rejected. This is tested against a stand-in `field_values` table, so re-verify it when Milestone 6 adds the real one.
 
 ## Milestone 5: Media library
 
