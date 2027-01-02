@@ -58,7 +58,7 @@ Verification included Chrome desktop and 400px responsive layouts, visible keybo
 
 Verified on 2027-01-02: 33 PHPUnit tests passed on PHP 8.4 with SQLite in memory; migrate, rollback, and migrate again passed on an isolated MySQL 8.0 database; and the module and field screens were checked in Chrome at 1280px and 400px. A run on the MySQL 8.4 Docker service is still recommended.
 
-The path registry holds module prefixes only and is extended for static pages in Milestone 7. While a field has stored values, changes to its type, required status, options, or validation rules and its deletion are rejected. This is tested against a stand-in `field_values` table, so re-verify it when Milestone 6 adds the real one.
+The path registry holds module prefixes only and is extended for static pages in Milestone 7. While a field has stored values, option labels and order may change and options may be added. Removing or renaming an option value, changing the type, required status, or validation rules, and deleting the field are rejected. This is tested against a stand-in `field_values` table, so re-verify it when Milestone 6 adds the real one.
 
 ## Milestone 5: Media library
 

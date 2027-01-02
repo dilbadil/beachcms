@@ -185,6 +185,7 @@ The project owner approved these rules on 2027-01-02.
 - A module cannot be deleted while it has field definitions, entries, or categories. Deleting an empty module removes its Editor assignments and public route.
 - A module path is a single segment, such as `/teachers`. Reserve at least `cms` and application asset paths.
 - The first field validation rules are `required` for every type, maximum length for text and textarea, and an option list for select.
+- While a field has stored values, option labels and order may change and options may be added. Removing or renaming an option value is rejected, as are changes to type, required status, or validation rules, and deleting the field.
 
 Until Milestone 7 adds pages, `public_routes.module_id` is required and there is no `page_id` column or owner check constraint.
 

@@ -18,19 +18,25 @@ class FieldDefinition extends Model
     }
 
     /**
-     * Whether the given attributes change how stored values are interpreted.
+     * Whether the given attributes would invalidate stored values. Option labels
+     * and order may change, and options may be added, but values must remain.
      *
      * @param  array<string, mixed>  $attributes
      */
     public function hasStructuralChanges(array $attributes): bool
     {
-        foreach (['type', 'is_required', 'options', 'validation_rules'] as $key) {
+        foreach (['type', 'is_required', 'validation_rules'] as $key) {
             if ($this->sortKeys($this->getAttribute($key)) !== $this->sortKeys($attributes[$key])) {
                 return true;
             }
         }
 
-        return false;
+        $removedValues = array_diff(
+            array_column($this->options ?? [], 'value'),
+            array_column($attributes['options'] ?? [], 'value'),
+        );
+
+        return $removedValues !== [];
     }
 
     /** MySQL does not preserve the key order of JSON objects. */

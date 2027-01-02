@@ -52,9 +52,20 @@ class StoredFieldValuesTest extends TestCase
         $this->assertDatabaseHas('field_definitions', ['id' => $this->field->id, 'label' => 'Academic rank']);
     }
 
+    public function test_option_labels_and_order_can_change_and_options_can_be_added(): void
+    {
+        $this->put($this->url('update'), [...$this->payload, 'options_text' => "senior|Senior\njunior|Junior teacher"])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(['senior', 'junior'], array_column($this->field->fresh()->options, 'value'));
+        $this->assertSame('Junior teacher', $this->field->fresh()->options[1]['label']);
+    }
+
     public function test_configuration_cannot_change(): void
     {
         $this->put($this->url('update'), [...$this->payload, 'options_text' => 'senior|Senior'])
+            ->assertSessionHasErrors('type');
+        $this->put($this->url('update'), [...$this->payload, 'type' => 'text'])
             ->assertSessionHasErrors('type');
         $this->put($this->url('update'), [...$this->payload, 'is_required' => '1'])
             ->assertSessionHasErrors('type');
